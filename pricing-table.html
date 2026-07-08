@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO Packages Comparison</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --orange: #f58220;
+            --blue: #0047a0;
+            --blue-dark: #00357a;
+            --text: #1a1a2e;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --bg: #f8f9fb;
+            --white: #ffffff;
+            --green: #16a34a;
+            --red: #dc2626;
+            --radius: 12px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        .seo-pricing-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 16px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--white);
+        }
+
+        /* ===== CURRENCY TOGGLE ===== */
+        .currency-toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 28px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--blue);
+        }
+        .currency-label { transition: color 0.2s; }
+        .currency-label.active { color: var(--blue); }
+        .currency-label:not(.active) { color: #9ca3af; }
+        .switch-input { height: 0; width: 0; visibility: hidden; position: absolute; }
+        .switch-label {
+            cursor: pointer;
+            text-indent: -9999px;
+            width: 44px;
+            height: 24px;
+            background: #d1d5db;
+            display: block;
+            border-radius: 100px;
+            position: relative;
+            transition: background 0.25s;
+        }
+        .switch-label:after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            transition: 0.25s;
+        }
+        .switch-input:checked + .switch-label { background: var(--blue); }
+        .switch-input:checked + .switch-label:after { left: calc(100% - 3px); transform: translateX(-100%); }
+
+        /* ===== MOBILE TAB BAR ===== */
+        .mobile-plan-tabs {
+            display: none;
+        }
+        @media (max-width: 991px) {
+            .mobile-plan-tabs {
+                display: flex;
+                background: #f1f5f9;
+                border-radius: 10px;
+                padding: 4px;
+                margin-bottom: 20px;
+                gap: 4px;
+            }
+            .plan-tab {
+                flex: 1;
+                padding: 9px 4px;
+                text-align: center;
+                font-size: 0.78rem;
+                font-weight: 600;
+                color: var(--text-muted);
+                border-radius: 8px;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                user-select: none;
+                border: none;
+                background: transparent;
+                font-family: 'Inter', sans-serif;
+            }
+            .plan-tab.active {
+                background: var(--white);
+                color: var(--blue);
+                box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+            }
+            .plan-tab[data-tab="premium"].active {
+                background: var(--blue);
+                color: #fff;
+            }
+        }
+
+        /* ===== PRICING CARDS ===== */
+        .pricing-cards-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        @media (max-width: 991px) {
+            .pricing-cards-container {
+                display: block;
+            }
+            .price-card {
+                display: none !important;
+            }
+            .price-card.active {
+                display: flex !important;
+            }
+        }
+
+        .price-card {
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .price-card:hover {
+            border-color: var(--orange);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            transform: translateY(-4px);
+        }
+        .price-card.active {
+            border-color: var(--blue);
+            box-shadow: 0 8px 28px rgba(0,71,160,0.14);
+            transform: translateY(-4px);
+        }
+
+        .card-header-curve {
+            background: var(--orange);
+            color: #fff;
+            text-align: center;
+            padding: 18px 12px 30px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            clip-path: ellipse(80% 60% at 50% 40%);
+        }
+        .price-card.active .card-header-curve {
+            background: var(--blue);
+        }
+
+        .card-body {
+            padding: 18px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .plan-price {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--text);
+            margin: 8px 0;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 2px;
+        }
+        .price-period {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-left: 2px;
+        }
+
+        .card-bullets {
+            list-style: none;
+            text-align: left;
+            width: 100%;
+            margin: 12px 0 20px;
+        }
+        .card-bullets li {
+            font-size: 0.82rem;
+            margin-bottom: 9px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #374151;
+        }
+        .card-bullets li.yes i { color: var(--green); font-size: 0.75rem; }
+        .card-bullets li.no i { color: var(--red); font-size: 0.75rem; }
+
+        .book-btn {
+            display: inline-block;
+            width: 82%;
+            padding: 10px 14px;
+            border: 2px solid var(--blue);
+            color: var(--blue);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s ease;
+            margin-top: auto;
+        }
+        .price-card.active .book-btn,
+        .book-btn:hover {
+            background: var(--blue);
+            color: #fff;
+        }
+
+        /* ===== COMPARISON GRID ===== */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        @media (max-width: 991px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            .details-column {
+                display: none;
+            }
+            .details-column.active-col {
+                display: block;
+                animation: fadeUp 0.3s ease-out;
+            }
+        }
+
+        .details-column {
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        .details-column.active-col {
+            border-color: var(--blue);
+        }
+
+        .section-title {
+            background: #f8fafc;
+            padding: 11px 14px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--blue);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .feature-list { list-style: none; }
+        .feature-item {
+            padding: 10px 14px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .feature-item:last-child { border-bottom: none; }
+        .feature-label {
+            font-size: 0.79rem;
+            font-weight: 500;
+            color: #374151;
+            line-height: 1.4;
+        }
+        .val-indicator {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .val-yes { color: var(--green); font-size: 0.85rem; }
+        .val-no  { color: var(--red);   font-size: 0.8rem;  }
+        .val-text-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--blue);
+            background: #eff6ff;
+            padding: 2px 7px;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+
+        /* ===== TABLET ===== */
+        @media (min-width: 992px) and (max-width: 1199px) {
+            .card-header-curve { font-size: 1rem; padding: 14px 10px 26px; }
+            .plan-price { font-size: 1.6rem; }
+            .card-bullets li { font-size: 0.75rem; }
+            .book-btn { font-size: 0.75rem; }
+            .feature-item { font-size: 0.75rem; }
+            .feature-label { font-size: 0.73rem; }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hide old dots on mobile */
+        .mobile-dots-container { display: none !important; }
+
+    </style>
+</head>
+<body>
+
+<div class="seo-pricing-section" data-active-plan="basic">
+    
+    <!-- ================= USD / INR TOGGLE SWITCH ================= -->
+    <div class="currency-toggle-container">
+        <span class="currency-label usd-label active">USD</span>
+        <input type="checkbox" id="currency-toggle" class="switch-input">
+        <label for="currency-toggle" class="switch-label">Toggle</label>
+        <span class="currency-label inr-label">INR</span>
+    </div>
+
+    <!-- ================= 4 PRICING CARDS (TABS ON MOBILE) ================= -->
+    <div class="pricing-cards-container">
+        
+        <!-- Basic Card -->
+        <div class="price-card active" data-target-plan="basic">
+            <div class="card-header-curve">Basic</div>
+            <div class="card-body">
+                <div class="plan-price">
+                    <span class="currency-sym-prefix">$</span><span class="price-val" data-usd="499" data-inr="30,000">499</span><span class="currency-sym-suffix"></span><span class="price-period">/month</span>
+                </div>
+                <ul class="card-bullets">
+                    <li class="yes"><i class="fa-solid fa-check"></i> No. of Keywords – 30</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> Backlinks (per month) – 40</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> Target Pages Optimized – Up to 10</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> AI Compatibility Testing</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> AI Visibility Audit – 2 pages</li>
+                    <li class="no"><i class="fa-solid fa-xmark"></i> GBP (GMB)</li>
+                    <li class="no"><i class="fa-solid fa-xmark"></i> Geotagging</li>
+                    <li class="no"><i class="fa-solid fa-xmark"></i> G.E.O</li>
+                    <li class="no"><i class="fa-solid fa-xmark"></i> A.E.O</li>
+                </ul>
+                <a href="#" class="book-btn">Start Now</a>
+            </div>
+        </div>
+
+        <!-- Silver Card -->
+        <div class="price-card" data-target-plan="silver">
+            <div class="card-header-curve">Silver</div>
+            <div class="card-body">
+                <div class="plan-price">
+                    <span class="currency-sym-prefix">$</span><span class="price-val" data-usd="599" data-inr="45,000">599</span><span class="currency-sym-suffix"></span><span class="price-period">/month</span>
+                </div>
+                <ul class="card-bullets">
+                    <li class="yes"><i class="fa-solid fa-check"></i> No. of Keywords – 40</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> Backlinks (per month) – 60</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> Target Pages Optimized – Up to 15</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> AI Compatibility Testing</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> AI Visibility Audit – 4 pages</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> GBP (GMB)</li>
+                    <li class="no"><i class="fa-solid fa-xmark"></i> Geotagging</li>
+                    <li class="no"><i class="fa-solid fa-xmark"></i> G.E.O</li>
+                    <li class="no"><i class="fa-solid fa-xmark"></i> A.E.O</li>
+                </ul>
+                <a href="#" class="book-btn">Start Now</a>
+            </div>
+        </div>
+
+        <!-- Gold Card -->
+        <div class="price-card" data-target-plan="gold">
+            <div class="card-header-curve">Gold</div>
+            <div class="card-body">
+                <div class="plan-price">
+                    <span class="currency-sym-prefix">$</span><span class="price-val" data-usd="800" data-inr="60,000">800</span><span class="currency-sym-suffix"></span><span class="price-period">/month</span>
+                </div>
+                <ul class="card-bullets">
+                    <li class="yes"><i class="fa-solid fa-check"></i> No. of Keywords – 60</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> Backlinks (per month) – 100</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> Target Pages Optimized – Up to 25</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> AI Compatibility Testing</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> AI Visibility Audit – 6 pages</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> GBP (GMB)</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> Geotagging</li>
+                    <li class="no"><i class="fa-solid fa-xmark"></i> G.E.O</li>
+                    <li class="no"><i class="fa-solid fa-xmark"></i> A.E.O</li>
+                </ul>
+                <a href="#" class="book-btn">Start Now</a>
+            </div>
+        </div>
+
+        <!-- Premium Card -->
+        <div class="price-card" data-target-plan="premium">
+            <div class="card-header-curve">Premium</div>
+            <div class="card-body">
+                <div class="plan-price">
+                    <span class="currency-sym-prefix">$</span><span class="price-val" data-usd="1500" data-inr="90,000">1500</span><span class="currency-sym-suffix"></span><span class="price-period">/month</span>
+                </div>
+                <ul class="card-bullets">
+                    <li class="yes"><i class="fa-solid fa-check"></i> No. of Keywords – 100</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> Backlinks (per month) – 150</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> Target Pages Optimized – Up to 40</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> AI Compatibility Testing</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> AI Visibility Audit – 8 pages</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> GBP (GMB)</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> Geotagging</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> G.E.O</li>
+                    <li class="yes"><i class="fa-solid fa-check"></i> A.E.O</li>
+                </ul>
+                <a href="#" class="book-btn">Start Now</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Mobile Plan Tab Bar (shown only on mobile) -->
+    <div class="mobile-plan-tabs">
+        <button class="plan-tab active" data-tab="basic">Basic</button>
+        <button class="plan-tab" data-tab="silver">Silver</button>
+        <button class="plan-tab" data-tab="gold">Gold</button>
+        <button class="plan-tab" data-tab="premium">Premium</button>
+    </div>
+
+    <!-- ================= DETAILS COMPARISON (BOTTOM PART) ================= -->
+    <div class="comparison-grid">
+        
+        <!-- BASIC DETAILS -->
+        <div class="details-column basic-details active-col">
+            <div class="section-title">FIRST HAND SEO ANALYSIS</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Pre-Optimization Website Analysis</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Competitor Analysis</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Keyword Research & Analysis</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Baseline Ranking Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Duplicate Content Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Penalty Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Backlink Analysis (if required)</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+            </ul>
+
+            <div class="section-title">AI Visibility ACTIVITIES</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">AI Prompt Injection Testing</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Scheme Validator & Repair</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">AEO (Answer Engine Optimization)</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Featured Snippet Testing (A/B)</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">AI Index Monitoring</span><span class="val-indicator val-text-badge">Monthly</span></li>
+                <li class="feature-item"><span class="feature-label">AI Semantic Entity Optimization</span><span class="val-indicator val-text-badge">Basic</span></li>
+                <li class="feature-item"><span class="feature-label">AI-Attributed Image & Infographic Optimization</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Website Structure & AI Parsability</span><span class="val-indicator val-text-badge">Basic</span></li>
+                <li class="feature-item"><span class="feature-label">Conversational AI Optimization</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Voice Search Optimization</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Zero-Click Optimization</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">AI Prompt-Based Landing Pages</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Internal Linking Optimization</span><span class="val-indicator val-text-badge">Basic</span></li>
+                <li class="feature-item"><span class="feature-label">AI-Optimized Blog Posts</span><span class="val-indicator val-text-badge">1 /mo</span></li>
+                <li class="feature-item"><span class="feature-label">AI-Optimized Prompt FAQs</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">In-Depth Competitor AI Analysis</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">AI Ranking & Visibility Report</span><span class="val-indicator val-text-badge">Monthly</span></li>
+            </ul>
+
+            <div class="section-title">ON-PAGE OPTIMIZATION ACTIVITIES</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Website Canonical Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Title Tag Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">META Tags Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Heading Tags Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Image Alt Tags Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Content Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Site Navigation Analysis</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">404 Page Implementation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Broken Links Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Website Speed Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Indexed Pages Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Robots.txt Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google XML Sitemap</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">HTML Sitemap (If Available)</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Hyperlink Optimization</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Website Responsive Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Website Permalink Analysis</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Internal Linking Optimization</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Webmaster Tools Setup</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Bing Webmaster Tools Setup</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Analytics Setup</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Structured Data Setup</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">On Site Blog Section Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">On Site Blog Posting</span><span class="val-indicator val-text-badge">1 Post</span></li>
+            </ul>
+
+            <div class="section-title">OFF-PAGE SEO SERVICES</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Search Engine Submission</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Blog Writing</span><span class="val-indicator val-text-badge">1</span></li>
+                <li class="feature-item"><span class="feature-label">Blog Links</span><span class="val-indicator val-text-badge">2</span></li>
+                <li class="feature-item"><span class="feature-label">Blog Social Bookmarking Links</span><span class="val-indicator val-text-badge">6</span></li>
+                <li class="feature-item"><span class="feature-label">Article Writing</span><span class="val-indicator val-text-badge">1</span></li>
+                <li class="feature-item"><span class="feature-label">Article Submissions</span><span class="val-indicator val-text-badge">1</span></li>
+                <li class="feature-item"><span class="feature-label">Article Marketing</span><span class="val-indicator val-text-badge">5</span></li>
+                <li class="feature-item"><span class="feature-label">Image sharing</span><span class="val-indicator val-text-badge">2</span></li>
+                <li class="feature-item"><span class="feature-label">Contextual Links</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Keyword used in anchor text</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Share Each Blog Post Across Social Networks</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Web 2.0 Profile Creation</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Web 2.0 Profiles Bookmarking Links</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Press Release (If Client Provides News)</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Press Release Bookmarking Links</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Social Bookmarking Links</span><span class="val-indicator val-text-badge">15</span></li>
+                <li class="feature-item"><span class="feature-label">Micro Blogging</span><span class="val-indicator val-text-badge">4</span></li>
+                <li class="feature-item"><span class="feature-label">Classified Submissions</span><span class="val-indicator val-text-badge">5</span></li>
+                <li class="feature-item"><span class="feature-label">Infographics Creation/Month</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Infographics Post/Month</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Share Infographics on Social Networks</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Business Page Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Bing Local Listing Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">PPT Submissions</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Video Marketing (If Client provides)</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Location optimization</span><span class="val-indicator val-text-badge">1</span></li>
+                <li class="feature-item"><span class="feature-label">Local Business Listings</span><span class="val-indicator val-text-badge">1</span></li>
+                <li class="feature-item"><span class="feature-label">Bing Local Listing Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+            </ul>
+
+            <div class="section-title">PINTEREST</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Account Creation/Management</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Updating of pin boards</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Pins (If Client Provides Images)</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+            </ul>
+
+            <div class="section-title">REPORTS</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Monthly Website Analytics Report</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Monthly Keywords Ranking Report</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Monthly Off Page Submission Report</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+            </ul>
+
+            <div class="section-title">CUSTOMER SUPPORT</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Email Support</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Phone Support</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Chat Support</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+            </ul>
+        </div>
+        
+        <!-- Other columns remain as they are -->
+
+
+        <!-- SILVER DETAILS -->
+        <div class="details-column silver-details">
+            <div class="section-title">FIRST HAND SEO ANALYSIS</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Pre-Optimization Website Analysis</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Competitor Analysis</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Keyword Research & Analysis</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Baseline Ranking Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Duplicate Content Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Penalty Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Backlink Analysis (if required)</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+            </ul>
+
+            <div class="section-title">AI Visibility ACTIVITIES</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">AI Prompt Injection Testing</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Scheme Validator & Repair</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">AEO (Answer Engine Optimization)</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Featured Snippet Testing (A/B)</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">AI Index Monitoring</span><span class="val-indicator val-text-badge">Monthly</span></li>
+                <li class="feature-item"><span class="feature-label">AI Semantic Entity Optimization</span><span class="val-indicator val-text-badge">Enhanced</span></li>
+                <li class="feature-item"><span class="feature-label">AI-Attributed Image & Infographic Optimization</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Website Structure & AI Parsability</span><span class="val-indicator val-text-badge">Enhanced</span></li>
+                <li class="feature-item"><span class="feature-label">Conversational AI Optimization</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Voice Search Optimization</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Zero-Click Optimization</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">AI Prompt-Based Landing Pages</span><span class="val-indicator val-text-badge">1</span></li>
+                <li class="feature-item"><span class="feature-label">Internal Linking Optimization</span><span class="val-indicator val-text-badge">Basic</span></li>
+                <li class="feature-item"><span class="feature-label">AI-Optimized Blog Posts</span><span class="val-indicator val-text-badge">1 /mo</span></li>
+                <li class="feature-item"><span class="feature-label">AI-Optimized Prompt FAQs</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">In-Depth Competitor AI Analysis</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">AI Ranking & Visibility Report</span><span class="val-indicator val-text-badge">Monthly</span></li>
+            </ul>
+
+            <div class="section-title">ON-PAGE OPTIMIZATION ACTIVITIES</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Website Canonical Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Title Tag Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">META Tags Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Heading Tags Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Image Alt Tags Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Content Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Site Navigation Analysis</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">404 Page Implementation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Broken Links Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Website Speed Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Indexed Pages Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Robots.txt Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google XML Sitemap</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">HTML Sitemap (If Available)</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Hyperlink Optimization</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Website Responsive Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Website Permalink Analysis</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Internal Linking Optimization</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Webmaster Tools Setup</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Bing Webmaster Tools Setup</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Analytics Setup</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Structured Data Setup</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">On Site Blog Section Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">On Site Blog Posting</span><span class="val-indicator val-text-badge">2 Post</span></li>
+            </ul>
+
+            <div class="section-title">OFF-PAGE SEO SERVICES</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Search Engine Submission</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Blog Writing</span><span class="val-indicator val-text-badge">1</span></li>
+                <li class="feature-item"><span class="feature-label">Blog Links</span><span class="val-indicator val-text-badge">2</span></li>
+                <li class="feature-item"><span class="feature-label">Blog Social Bookmarking Links</span><span class="val-indicator val-text-badge">10</span></li>
+                <li class="feature-item"><span class="feature-label">Article Writing</span><span class="val-indicator val-text-badge">2</span></li>
+                <li class="feature-item"><span class="feature-label">Article Submissions</span><span class="val-indicator val-text-badge">2</span></li>
+                <li class="feature-item"><span class="feature-label">Article Marketing</span><span class="val-indicator val-text-badge">10</span></li>
+                <li class="feature-item"><span class="feature-label">Image sharing</span><span class="val-indicator val-text-badge">4</span></li>
+                <li class="feature-item"><span class="feature-label">Contextual Links</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Keyword used in anchor text</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Share Each Blog Post Across Social Networks</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Web 2.0 Profile Creation</span><span class="val-indicator val-text-badge">1</span></li>
+                <li class="feature-item"><span class="feature-label">Web 2.0 Profiles Bookmarking Links</span><span class="val-indicator val-text-badge">4</span></li>
+                <li class="feature-item"><span class="feature-label">Press Release (If Client Provides News)</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Press Release Bookmarking Links</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Social Bookmarking Links</span><span class="val-indicator val-text-badge">24</span></li>
+                <li class="feature-item"><span class="feature-label">Micro Blogging</span><span class="val-indicator val-text-badge">7</span></li>
+                <li class="feature-item"><span class="feature-label">Classified Submissions</span><span class="val-indicator val-text-badge">8</span></li>
+                <li class="feature-item"><span class="feature-label">Infographics Creation/Month</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Infographics Post/Month</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Share Infographics on Social Networks</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Business Page Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Bing Local Listing Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">PPT Submissions</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Video Marketing (If Client provides)</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Location optimization</span><span class="val-indicator val-text-badge">2</span></li>
+                <li class="feature-item"><span class="feature-label">Local Business Listings</span><span class="val-indicator val-text-badge">2</span></li>
+                <li class="feature-item"><span class="feature-label">Bing Local Listing Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+            </ul>
+
+            <div class="section-title">PINTEREST</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Account Creation/Management</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Updating of pin boards</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Pins (If Client Provides Images)</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+            </ul>
+
+            <div class="section-title">REPORTS</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Monthly Website Analytics Report</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Monthly Keywords Ranking Report</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Monthly Off Page Submission Report</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+            </ul>
+
+            <div class="section-title">CUSTOMER SUPPORT</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Email Support</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Phone Support</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Chat Support</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+            </ul>
+        </div>
+
+        <!-- GOLD DETAILS -->
+        <div class="details-column gold-details">
+            <div class="section-title">FIRST HAND SEO ANALYSIS</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Pre-Optimization Website Analysis</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Competitor Analysis</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Keyword Research & Analysis</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Baseline Ranking Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Duplicate Content Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Penalty Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Backlink Analysis (if required)</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+            </ul>
+
+            <div class="section-title">AI Visibility ACTIVITIES</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">AI Prompt Injection Testing</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Scheme Validator & Repair</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">AEO (Answer Engine Optimization)</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Featured Snippet Testing (A/B)</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">AI Index Monitoring</span><span class="val-indicator val-text-badge">Monthly</span></li>
+                <li class="feature-item"><span class="feature-label">AI Semantic Entity Optimization</span><span class="val-indicator val-text-badge">NLP-Rich</span></li>
+                <li class="feature-item"><span class="feature-label">AI-Attributed Image & Infographic Optimization</span><span class="val-indicator val-text-badge">2 /mo</span></li>
+                <li class="feature-item"><span class="feature-label">Website Structure & AI Parsability</span><span class="val-indicator val-text-badge">Advanced</span></li>
+                <li class="feature-item"><span class="feature-label">Conversational AI Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Voice Search Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Zero-Click Optimization</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">AI Prompt-Based Landing Pages</span><span class="val-indicator val-text-badge">2</span></li>
+                <li class="feature-item"><span class="feature-label">Internal Linking Optimization</span><span class="val-indicator val-text-badge">Enhanced</span></li>
+                <li class="feature-item"><span class="feature-label">AI-Optimized Blog Posts</span><span class="val-indicator val-text-badge">2 /mo</span></li>
+                <li class="feature-item"><span class="feature-label">AI-Optimized Prompt FAQs</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">In-Depth Competitor AI Analysis</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">AI Ranking & Visibility Report</span><span class="val-indicator val-text-badge">Monthly</span></li>
+            </ul>
+
+            <div class="section-title">ON-PAGE OPTIMIZATION ACTIVITIES</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Website Canonical Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Title Tag Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">META Tags Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Heading Tags Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Image Alt Tags Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Content Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Site Navigation Analysis</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">404 Page Implementation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Broken Links Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Website Speed Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Indexed Pages Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Robots.txt Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google XML Sitemap</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">HTML Sitemap (If Available)</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Hyperlink Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Website Responsive Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Website Permalink Analysis</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Internal Linking Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Webmaster Tools Setup</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Bing Webmaster Tools Setup</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Analytics Setup</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Structured Data Setup</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">On Site Blog Section Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">On Site Blog Posting</span><span class="val-indicator val-text-badge">4 Post</span></li>
+            </ul>
+
+            <div class="section-title">OFF-PAGE SEO SERVICES</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Search Engine Submission</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Blog Writing</span><span class="val-indicator val-text-badge">3</span></li>
+                <li class="feature-item"><span class="feature-label">Blog Links</span><span class="val-indicator val-text-badge">3</span></li>
+                <li class="feature-item"><span class="feature-label">Blog Social Bookmarking Links</span><span class="val-indicator val-text-badge">16</span></li>
+                <li class="feature-item"><span class="feature-label">Article Writing</span><span class="val-indicator val-text-badge">3</span></li>
+                <li class="feature-item"><span class="feature-label">Article Submissions</span><span class="val-indicator val-text-badge">3</span></li>
+                <li class="feature-item"><span class="feature-label">Article Marketing</span><span class="val-indicator val-text-badge">15</span></li>
+                <li class="feature-item"><span class="feature-label">Image sharing</span><span class="val-indicator val-text-badge">8</span></li>
+                <li class="feature-item"><span class="feature-label">Contextual Links</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Keyword used in anchor text</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Share Each Blog Post Across Social Networks</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Web 2.0 Profile Creation</span><span class="val-indicator val-text-badge">2</span></li>
+                <li class="feature-item"><span class="feature-label">Web 2.0 Profiles Bookmarking Links</span><span class="val-indicator val-text-badge">10</span></li>
+                <li class="feature-item"><span class="feature-label">Press Release (If Client Provides News)</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Press Release Bookmarking Links</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Social Bookmarking Links</span><span class="val-indicator val-text-badge">30</span></li>
+                <li class="feature-item"><span class="feature-label">Micro Blogging</span><span class="val-indicator val-text-badge">12</span></li>
+                <li class="feature-item"><span class="feature-label">Classified Submissions</span><span class="val-indicator val-text-badge">12</span></li>
+                <li class="feature-item"><span class="feature-label">Infographics Creation/Month</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Infographics Post/Month</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Share Infographics on Social Networks</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Business Page Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Bing Local Listing Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">PPT Submissions</span><span class="val-indicator val-text-badge">1</span></li>
+                <li class="feature-item"><span class="feature-label">Video Marketing (If Client provides)</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Location optimization</span><span class="val-indicator val-text-badge">4</span></li>
+                <li class="feature-item"><span class="feature-label">Local Business Listings</span><span class="val-indicator val-text-badge">4</span></li>
+                <li class="feature-item"><span class="feature-label">Bing Local Listing Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+            </ul>
+
+            <div class="section-title">PINTEREST</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Account Creation/Management</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Updating of pin boards</span><span class="val-indicator val-text-badge">8</span></li>
+                <li class="feature-item"><span class="feature-label">Pins (If Client Provides Images)</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+            </ul>
+
+            <div class="section-title">REPORTS</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Monthly Website Analytics Report</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Monthly Keywords Ranking Report</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Monthly Off Page Submission Report</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+            </ul>
+
+            <div class="section-title">CUSTOMER SUPPORT</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Email Support</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Phone Support</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Chat Support</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+            </ul>
+        </div>
+
+        <!-- PREMIUM DETAILS -->
+        <div class="details-column premium-details">
+            <div class="section-title">FIRST HAND SEO ANALYSIS</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Pre-Optimization Website Analysis</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Competitor Analysis</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Keyword Research & Analysis</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Baseline Ranking Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Duplicate Content Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Penalty Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Backlink Analysis (if required)</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+            </ul>
+
+            <div class="section-title">AI Visibility ACTIVITIES</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">AI Prompt Injection Testing</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Scheme Validator & Repair</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">AEO (Answer Engine Optimization)</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Featured Snippet Testing (A/B)</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">AI Index Monitoring</span><span class="val-indicator val-text-badge">Monthly</span></li>
+                <li class="feature-item"><span class="feature-label">AI Semantic Entity Optimization</span><span class="val-indicator val-text-badge">Advanced NLP</span></li>
+                <li class="feature-item"><span class="feature-label">AI-Attributed Image & Infographic Optimization</span><span class="val-indicator val-text-badge">4 /mo</span></li>
+                <li class="feature-item"><span class="feature-label">Website Structure & AI Parsability</span><span class="val-indicator val-text-badge">Advanced</span></li>
+                <li class="feature-item"><span class="feature-label">Conversational AI Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Voice Search Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Zero-Click Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">AI Prompt-Based Landing Pages</span><span class="val-indicator val-text-badge">3</span></li>
+                <li class="feature-item"><span class="feature-label">Internal Linking Optimization</span><span class="val-indicator val-text-badge">Advanced</span></li>
+                <li class="feature-item"><span class="feature-label">AI-Optimized Blog Posts</span><span class="val-indicator val-text-badge">2 /mo</span></li>
+                <li class="feature-item"><span class="feature-label">AI-Optimized Prompt FAQs</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">In-Depth Competitor AI Analysis</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">AI Ranking & Visibility Report</span><span class="val-indicator val-text-badge">Monthly</span></li>
+            </ul>
+
+            <div class="section-title">ON-PAGE OPTIMIZATION ACTIVITIES</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Website Canonical Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Title Tag Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">META Tags Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Heading Tags Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Image Alt Tags Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Content Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Site Navigation Analysis</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">404 Page Implementation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Broken Links Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Website Speed Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Indexed Pages Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Robots.txt Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google XML Sitemap</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">HTML Sitemap (If Available)</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Hyperlink Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Website Responsive Check</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Website Permalink Analysis</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Internal Linking Optimization</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Webmaster Tools Setup</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Bing Webmaster Tools Setup</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Analytics Setup</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Structured Data Setup</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">On Site Blog Section Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">On Site Blog Posting</span><span class="val-indicator val-text-badge">8 Post</span></li>
+            </ul>
+
+            <div class="section-title">OFF-PAGE SEO SERVICES</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Search Engine Submission</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Blog Writing</span><span class="val-indicator val-text-badge">3</span></li>
+                <li class="feature-item"><span class="feature-label">Blog Links</span><span class="val-indicator val-text-badge">5</span></li>
+                <li class="feature-item"><span class="feature-label">Blog Social Bookmarking Links</span><span class="val-indicator val-text-badge">35</span></li>
+                <li class="feature-item"><span class="feature-label">Article Writing</span><span class="val-indicator val-text-badge">4</span></li>
+                <li class="feature-item"><span class="feature-label">Article Submissions</span><span class="val-indicator val-text-badge">4</span></li>
+                <li class="feature-item"><span class="feature-label">Article Marketing</span><span class="val-indicator val-text-badge">25</span></li>
+                <li class="feature-item"><span class="feature-label">Image sharing</span><span class="val-indicator val-text-badge">12</span></li>
+                <li class="feature-item"><span class="feature-label">Contextual Links</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Keyword used in anchor text</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Share Each Blog Post Across Social Networks</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Web 2.0 Profile Creation</span><span class="val-indicator val-text-badge">5</span></li>
+                <li class="feature-item"><span class="feature-label">Web 2.0 Profiles Bookmarking Links</span><span class="val-indicator val-text-badge">25</span></li>
+                <li class="feature-item"><span class="feature-label">Press Release (If Client Provides News)</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Press Release Bookmarking Links</span><span class="val-indicator val-no"><i class="fa-solid fa-xmark"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Social Bookmarking Links</span><span class="val-indicator val-text-badge">60</span></li>
+                <li class="feature-item"><span class="feature-label">Micro Blogging</span><span class="val-indicator val-text-badge">20</span></li>
+                <li class="feature-item"><span class="feature-label">Classified Submissions</span><span class="val-indicator val-text-badge">25</span></li>
+                <li class="feature-item"><span class="feature-label">Infographics Creation/Month</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Infographics Post/Month</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Share Infographics on Social Networks</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Google Business Page Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Bing Local Listing Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">PPT Submissions</span><span class="val-indicator val-text-badge">3</span></li>
+                <li class="feature-item"><span class="feature-label">Video Marketing (If Client provides)</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Location optimization</span><span class="val-indicator val-text-badge">4</span></li>
+                <li class="feature-item"><span class="feature-label">Local Business Listings</span><span class="val-indicator val-text-badge">10</span></li>
+                <li class="feature-item"><span class="feature-label">Bing Local Listing Creation</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+            </ul>
+
+            <div class="section-title">PINTEREST</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Account Creation/Management</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Updating of pin boards</span><span class="val-indicator val-text-badge">16</span></li>
+                <li class="feature-item"><span class="feature-label">Pins (If Client Provides Images)</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+            </ul>
+
+            <div class="section-title">REPORTS</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Monthly Website Analytics Report</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Monthly Keywords Ranking Report</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Monthly Off Page Submission Report</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+            </ul>
+
+            <div class="section-title">CUSTOMER SUPPORT</div>
+            <ul class="feature-list">
+                <li class="feature-item"><span class="feature-label">Email Support</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Phone Support</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+                <li class="feature-item"><span class="feature-label">Chat Support</span><span class="val-indicator val-yes"><i class="fa-solid fa-check"></i></span></li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const section    = document.querySelector('.seo-pricing-section');
+        const priceCards = section.querySelectorAll('.price-card');
+        const detailCols = section.querySelectorAll('.details-column');
+        const planTabs   = document.querySelectorAll('.plan-tab');
+
+        // ── Core: switch active plan ───────────────────────────────────────
+        function switchPlan(planId) {
+            // 1. Cards
+            priceCards.forEach(c => {
+                c.classList.toggle('active', c.dataset.targetPlan === planId);
+            });
+
+            // 2. Detail columns
+            detailCols.forEach(col => {
+                col.classList.toggle('active-col', col.classList.contains(planId + '-details'));
+            });
+
+            // 3. Tab bar (mobile)
+            planTabs.forEach(t => {
+                t.classList.toggle('active', t.dataset.tab === planId);
+            });
+        }
+
+        // ── Mobile tab clicks ──────────────────────────────────────────────
+        planTabs.forEach(tab => {
+            tab.addEventListener('click', () => switchPlan(tab.dataset.tab));
+        });
+
+        // ── Desktop card clicks ────────────────────────────────────────────
+        priceCards.forEach(card => {
+            card.addEventListener('click', () => switchPlan(card.dataset.targetPlan));
+        });
+
+        // ── USD / INR Toggle ───────────────────────────────────────────────
+        const toggle   = document.getElementById('currency-toggle');
+        const usdLabel = section.querySelector('.usd-label');
+        const inrLabel = section.querySelector('.inr-label');
+
+        toggle.addEventListener('change', () => {
+            const isINR = toggle.checked;
+            usdLabel.classList.toggle('active', !isINR);
+            inrLabel.classList.toggle('active',  isINR);
+
+            section.querySelectorAll('.currency-sym-prefix').forEach(s => s.textContent = isINR ? '' : '$');
+            section.querySelectorAll('.currency-sym-suffix').forEach(s => s.textContent = isINR ? ' INR' : '');
+            section.querySelectorAll('.price-val').forEach(v => {
+                v.textContent = isINR ? v.dataset.inr : v.dataset.usd;
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
+
